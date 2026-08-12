@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TICONI × ILLIT 1st CONCERT</title>
+    <!-- 외부 CSS 파일 연결 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">TICONI</div>
+        <div class="header-title">ILLIT 1st CONCERT · NFC SMART TICKET</div>
+        <div class="status">NFC READY ✓</div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+        <section class="top-section">
+
+            <!-- LEFT : TICKET -->
+            <div class="ticket-area">
+                <p class="small-label">NFC SMART CONCERT GOODS · YOUR TICKET, YOUR STAGE</p>
+
+                <h1>ILLIT<br>1st CONCERT</h1>
+
+                <p class="sub-title">TICONI × ILLIT<br>1st LIVE STAGE TICKET</p>
+
+                <!-- TICKET -->
+                <div class="ticket">
+                    <div class="ticket-top">
+                        <span>ILLIT / TICONI-001</span>
+                        <span>✦ 2026</span>
+                    </div>
+
+                    <div class="ticket-name">ILLIT 1st CONCERT</div>
+
+                    <div class="ticket-info">
+                        <div>
+                            <span>ARTIST</span>
+                            <strong>ILLIT (아일릿)</strong>
+                        </div>
+                        <div>
+                            <span>CONCERT</span>
+                            <strong>1st LIVE STAGE</strong>
+                        </div>
+                        <div>
+                            <span>TYPE</span>
+                            <strong>NFC SMART GOODS</strong>
+                        </div>
+                        <div>
+                            <span>TICKET ID</span>
+                            <strong>TICONI-001</strong>
+                        </div>
+                    </div>
+
+                    <!-- NFC BUTTON -->
+                    <button id="ticketButton" class="tap-button">
+                        ◉ TAP TICKET TO START
+                    </button>
+
+                    <div class="ticket-bottom">
+                        <span>UNIQUE TICKET · DIGITAL ARCHIVE</span>
+                        <div class="ticket-code">▦</div>
+                    </div>
+                </div>
+
+                <!-- NFC MESSAGE -->
+                <div id="nfcMessage" class="nfc-message">
+                    🎫 NFC 티켓을 연결하여 콘서트를 시작하세요.
+                </div>
+            </div>
+
+            <!-- RIGHT : MINI CONCERT & SETLIST -->
+            <div class="stage-area">
+
+                <div class="stage-header">
+                    <div>
+                        <h2>YOUR MINI CONCERT</h2>
+                        <p>ILLIT 1st CONCERT · NFC LIVE VIDEO & SETLIST</p>
+                    </div>
+                    <div id="stageStatus" class="stage-status">
+                        STAGE READY
+                    </div>
+                </div>
+
+                <!-- STAGE / PLAYER AREA -->
+                <div id="stage" class="stage">
+                    <div id="cheerLayer" class="cheer-layer"></div>
+
+                    <div id="stageLogoBanner" class="stage-logo-banner">
+                        <div class="logo-badge">ILLIT 1st CONCERT</div>
+                        <div class="logo-title">ILLIT</div>
+                        <div class="logo-sub">ONE MORE STAGE</div>
+                        <p class="logo-tip">✦ 버튼을 누르거나 NFC를 태그하면 영상이 시작됩니다 ✦</p>
+                    </div>
+
+                    <div id="playerWrapper" class="player-wrapper">
+                        <div id="youtubePlayer"></div>
+                    </div>
+                </div>
+
+                <!-- STAGE EXTRA CONTROLS -->
+                <div class="stage-controls">
+                    <button id="startButton" class="start-button">▶ START SHOW</button>
+                    <button id="resetButton" class="reset-button">↻ RESET</button>
+                </div>
+
+                <!-- NOW PLAYING & MEDIA CONTROLLER -->
+                <div id="nowPlayingBar" class="now-playing">
+                    <!-- LEFT: DISC & SONG INFO -->
+                    <div class="now-left">
+                        <div class="disc-icon-box">
+                            <div id="discIcon" class="disc-icon">💿</div>
+                            <span id="liveDot" class="live-dot"></span>
+                        </div>
+                        <div class="track-info">
+                            <span class="now-label">NOW PLAYING</span>
+                            <strong id="nowPlaying">Magnetic</strong>
+                        </div>
+                    </div>
+
+                    <!-- CENTER: CONTROLS & EQUALIZER -->
+                    <div class="now-center">
+                        <div class="media-controls">
+                            <button id="prevBtn" class="ctrl-btn" title="이전 곡">⏮</button>
+                            <button id="playPauseBtn" class="ctrl-btn main-ctrl" title="재생/일시정지">▶</button>
+                            <button id="nextBtn" class="ctrl-btn" title="다음 곡">⏭</button>
+                        </div>
+                        <div id="playingAnimation" class="playing-animation">
+                            <i></i><i></i><i></i><i></i>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: CHEER BUTTON -->
+                    <div class="now-right">
+                        <button id="cheerBtn" class="cheer-button" title="무대 응원하기">
+                            ✨ CHEER
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SETLIST -->
+                <div class="setlist-container">
+                    <h3>SETLIST</h3>
+                    <div class="setlist-scroll">
+                        <div class="song active" data-song="Magnetic" data-youtube="Vk5-c_v4gMU">
+                            <span><small>01</small> Magnetic</span>
+                            <button class="song-button">▶</button>
+                        </div>
+                        <div class="song" data-song="Lucky Girl Syndrome" data-youtube="UCmgGZbfjmk">
+                            <span><small>02</small> Lucky Girl Syndrome</span>
+                            <button class="song-button">▶</button>
+                        </div>
+                        <div class="song" data-song="Cherish (My Love)" data-youtube="tbDGl7jEazA">
+                            <span><small>03</small> Cherish (My Love)</span>
+                            <button class="song-button">▶</button>
+                        </div>
+                        <div class="song" data-song="Tick-Tack" data-youtube="-nEGVrzPaiU">
+                            <span><small>04</small> Tick-Tack</span>
+                            <button class="song-button">▶</button>
+                        </div>
+                        <div class="song" data-song="Almond Chocolate" data-youtube="qlgEadao-Sk">
+                            <span><small>05</small> Almond Chocolate</span>
+                            <button class="song-button">▶</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BOTTOM : DIGITAL ARCHIVE -->
+        <section class="bottom-section">
+            <div class="archive-box">
+                <h2>DIGITAL ARCHIVE</h2>
+                <div class="archive-grid">
+                    <div class="archive-card">
+                        <div class="archive-icon">📸</div>
+                        <h3>CONCERT PHOTO</h3>
+                        <p>ILLIT 1st CONCERT 현장 비하인드 포토 아카이브</p>
+                    </div>
+                    <div class="archive-card">
+                        <div class="archive-icon">🎬</div>
+                        <h3>BEHIND VIDEO</h3>
+                        <p>무대 뒤 특별 오프더레코드 영상 스페셜 컬렉션</p>
+                    </div>
+                    <div class="archive-card">
+                        <div class="archive-icon">🎵</div>
+                        <h3>LIVE AUDIO</h3>
+                        <p>공연 라이브 음원 및 세트리스트 감상</p>
+                    </div>
+                    <div class="archive-card">
+                        <div class="archive-icon">🪪</div>
+                        <h3>PHOTO CARD</h3>
+                        <p>TICONI 전용 스마트 디지털 포토카드 컬렉션</p>
+                    </div>
+                </div>
+                <div class="archive-footer">
+                    TICONI × ILLIT 1st CONCERT DIGITAL GOODS
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        TICONI × ILLIT 1st CONCERT · ALL RIGHTS RESERVED
+    </footer>
+
+</div>
+
+<!-- 외부 JS 파일 연결 -->
+<script src="script.js"></script>
+</body>
+</html>
